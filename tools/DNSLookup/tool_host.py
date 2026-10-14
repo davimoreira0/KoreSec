@@ -1,4 +1,4 @@
-"""Host menu and commands for DNS reconnaissance during authorized testing."""
+"""Host menu"""
 
 import ipaddress
 import os
