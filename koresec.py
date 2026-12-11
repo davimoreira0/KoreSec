@@ -13,6 +13,9 @@ from tools.DNSLookup.tool_dig import ChooseDig
 from tools.DNSLookup.tool_nslookup import ChooseNsLookup
 from tools.DNSLookup.tool_host import ChooseHost
 from tools.DNSLookup.tool_dnsrecon import ChooseDNSRecon
+from tools.DNSLookup.tool_dnssenum import ChooseDNSenum
+from tools.DNSLookup.tool_fierce import ChooseFierce
+from tools.DNSLookup.tool_amass import ChooseAmass
 
 BANNER = rf"""{Fore.RED}{Style.BRIGHT}
                 ██ ▄█▀ ▒█████   ██▀███  ▓█████   ██████ ▓█████  ▄████▄
@@ -107,7 +110,10 @@ def RecongnitionAndOSINT():
             "1": ChooseDig,
             "2": ChooseNsLookup,
             "3": ChooseHost,
-            "4": ChooseDNSRecon
+            "4": ChooseDNSRecon,
+            "5": ChooseDNSenum,
+            "6": ChooseFierce,
+            "7": ChooseAmass
         }
         while True:
             print(
