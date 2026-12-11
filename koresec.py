@@ -12,6 +12,7 @@ from tools.IPTtracker.tool_koreseciptracker import ChooseKoreSecIPTracker
 from tools.DNSLookup.tool_dig import ChooseDig
 from tools.DNSLookup.tool_nslookup import ChooseNsLookup
 from tools.DNSLookup.tool_host import ChooseHost
+from tools.DNSLookup.tool_dnsrecon import ChooseDNSRecon
 
 BANNER = rf"""{Fore.RED}{Style.BRIGHT}
                 ██ ▄█▀ ▒█████   ██▀███  ▓█████   ██████ ▓█████  ▄████▄
@@ -105,7 +106,8 @@ def RecongnitionAndOSINT():
         dnslookup_options = {
             "1": ChooseDig,
             "2": ChooseNsLookup,
-            "3": ChooseHost
+            "3": ChooseHost,
+            "4": ChooseDNSRecon
         }
         while True:
             print(
