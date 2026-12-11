@@ -1,2 +1,162 @@
 # KoreSec
-A tool for pentesting automation
+
+<div align="center">
+
+**A modular reconnaissance and security automation toolkit written in Python.**
+
+![Status](https://img.shields.io/badge/status-under%20development-yellow)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Platform](https://img.shields.io/badge/platform-Linux-lightgrey)
+
+</div>
+
+> [!WARNING]
+> **KoreSec is under active development.** The interface is available, but several categories and features shown in the catalog are not implemented yet. Only use available features and make sure you have explicit authorization before analyzing a network or target.
+
+KoreSec provides an interactive terminal interface for well-known command-line security and reconnaissance tools. Its goal is to make common authorized assessment tasks faster while retaining direct control over the commands executed.
+
+## Available features
+
+### Reconnaissance and OSINT
+
+- **Network port scanner**
+  - Nmap: SYN, service and OS detection, aggressive, UDP, ping sweep, and NSE script scans
+  - RustScan: basic, specific-port, and all-port scans
+  - Masscan: basic, specific-port, and full-range scans
+- **IP tracker**
+  - Geolocation and network lookup through the public ipinfo.io API
+- **DNS lookup**
+  - Dig: common records, alternate DNS, trace, reverse lookup, and TXT
+  - Nslookup: basic lookup, record types, custom DNS, Google DNS, and reverse lookup
+  - Host: A/AAAA/MX/NS/TXT/CNAME/SOA records, custom DNS, and reverse lookup
+
+### Passwords and authentication
+
+- Password-strength verification with `pwscore`
+- Password validation associated with a username
+
+## Features under construction
+
+The menu also presents several planned categories, including vulnerability discovery, network security, web tools, file utilities, monitoring, and awareness.
+
+These categories are part of the project's visual roadmap, but many entries still display **“Feature not implemented yet!”**. Contributions are welcome to turn each module into a real and secure implementation.
+
+## Installation
+
+### Prerequisites
+
+- Linux
+- Python 3.10 or newer
+- `pip`
+- `sudo`, for tools that require elevated privileges
+- External utilities, installed as needed:
+  - `nmap`
+  - `rustscan`
+  - `masscan`
+  - `dig`
+  - `nslookup`
+  - `host`
+  - `pwscore`
+
+KoreSec attempts to install missing binaries when Nmap, RustScan, Masscan, Dig, Nslookup, Host, or Pwscore is first used. Automatic installation supports package managers based on `apt` or `pacman`.
+
+### Setup
+
+```bash
+git clone https://github.com/davimoreira0/KoreSec.git
+cd KoreSec
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+## Usage
+
+Run the application:
+
+```bash
+python3 koresec.py
+```
+
+From the interface:
+
+1. Choose a category.
+2. Select a tool.
+3. Enter the target or requested information.
+4. Review the command and wait for terminal output.
+
+```text
+[1] Recognition and OSINT
+[2] Vulnerability discovery
+[3] Network and security
+[4] Passwords and authentication
+[5] Web and content
+[6] System and files
+[7] Monitoring and privacy
+[8] Awareness
+
+[00] Exit
+```
+
+## Project structure
+
+```text
+.
+├── koresec.py                  # Main interface and navigation
+├── requirements.txt            # Python dependencies
+├── tools/
+│   ├── command_utils.py        # Tool detection, installation, and execution
+│   ├── DNSLookup/
+│   ├── IPTtracker/
+│   ├── NetworkPortScanner/
+│   └── PasswordStrength/
+└── LICENSE
+```
+
+## Dependencies
+
+- [Colorama](https://github.com/tartley/colorama) — terminal colors and styles
+- [Requests](https://requests.readthedocs.io/) — HTTP queries
+- [python-nmap](https://xael.org/pages/python-nmap-en.html) — Python integration with Nmap
+
+External tools are detected at runtime and installed automatically when a compatible package manager is found.
+
+## Responsible use
+
+This project is intended for educational purposes, authorized assessments, and defensive administration. Scans, enumeration, and security tests must only be performed against systems you own or are explicitly permitted to evaluate.
+
+Do not use KoreSec to disrupt services, access private data, or exploit environments without authorization. You are responsible for how you use its features and for the consequences of your actions.
+
+## Contributing
+
+Contributions are welcome.
+
+1. Fork the project.
+2. Create a feature branch.
+3. Follow the structure of existing modules.
+4. Validate behavior before opening a pull request.
+5. Document new dependencies and system requirements.
+
+Priority ideas:
+
+- Implement modules currently marked as unavailable
+- Improve input validation
+- Add automated tests
+- Improve support for additional Linux distributions
+- Enhance the interface and user experience
+- Separate defensive options from potentially abusive features
+
+## License
+
+Distributed under the MIT License. See [LICENSE](licenses/LICENSE) for details.
+
+---
+
+<div align="center">
+
+Developed by [Davi Moreira](https://github.com/davimoreira0)
+
+</div>
