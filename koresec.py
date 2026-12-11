@@ -1,4 +1,4 @@
-"""KoreSec command-line interface."""
+
 
 import os
 
@@ -39,8 +39,7 @@ Categories:
 [5] Web and content
 [6] System and files
 [7] Monitoring and privacy
-[8] Discovery vulnerabilities
-[9] Awareness
+[8] Awareness
 
 [00] Exit
 {Style.RESET_ALL}"""
@@ -188,29 +187,83 @@ def RecongnitionAndOSINT():
 #----------------------------------------------------------------
 
 
+def VulnerabilityDiscovery():
+#INTERFACE PRICIPAL DE DESCOBERTAS DE VULNERABILIDADES.
+    while True:
+        catalog_left = [
+            "[1] Website Vulnerability Scanner",
+            "[2] Directory Brute Forcer",
+            "[3] CMS Scanner",
+            "[4] SQL Injection Scanner",
+            "[5] XSS Scanner",
+            "[6] Website Defacement Datector",
+            "[7] Malware Scanner",
+            "[8] Subdomain Takeover Checker",
+            "[9] Back to menu",
+        ]
+    
+        catalog_rows = "\n".join(catalog_left)
+        OPTIONS_PAGE_VULNERABILITYDISCOVERY = (
+            f"{Fore.WHITE}\nCatalog:\n\n{catalog_rows}\n\n{Style.RESET_ALL}"
+        )
+        print(OPTIONS_PAGE_VULNERABILITYDISCOVERY)
+
+        VulnerabilityDiscovery_options = {
+        }
+        choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
+
+        if choice in VulnerabilityDiscovery_options:
+            VulnerabilityDiscovery_options[choice]()
+        elif choice == "9":
+            os.system("clear")
+            return
+        else:
+            show_invalid_command()
 
 
+#----------------------------------------------------------------
 
 
+def NetworkAndSecurity():
+    while True:
+        catalog = [
+            "[1] Wi-Fi Jammer (Deauthentication)",
+            "[2] MAC Address Changer",
+            "[3] DDoS Attack Tool",
+            "[4] Reverse Shell",
+            "[5] Remote Access Tool (RAT)",
+            "[6] Bluetooth Scanner",
+            "[7] ARP Spoofing Tool",
+            "[8] Packet Sniffer",
+            "[9] Metasploit Payload Generator",
+            "[10] Port Forwarding Tool",
+            "[11] VPN Creator",
+            "[12] Wi-Fi Password Cracker",
+            "[13] Port Knock Sequence Tool",
+            "[14] Wi-Fi Signal Analyzer",
+            "[15] Real-Time Traffic Monitor",
+            "[16] Rogue Access Point Detector",
+            "[17] SSL Certificate Information Tool",
+            "[18] Back to menu",
+        ]
+        OPTIONS_PAGE_NETWORK = (
+            f"{Fore.WHITE}\nCatalog:\n\n" +
+            "\n".join(catalog) +
+            f"\n\n{Style.RESET_ALL}"
+        )
+        print(OPTIONS_PAGE_NETWORK)
 
+        choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
+        if choice == "18":
+            os.system("clear")
+            return
+        elif choice in {str(number) for number in range(1, 18)}:
+            show_unavailable_feature()
+        else:
+            show_invalid_command()
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# ------------ ISSO É DE OUTRA CATEGORIA ----------------
+#----------------------------------------------------------------------
+#PASSWORDS AND AUTHENTICATION
 def password_strength_menu():
     while True:
         print(
@@ -226,34 +279,171 @@ def password_strength_menu():
             return
         else:
             show_invalid_command()
-#--------------------------------------------------------
 
+#INTERFACE PRINCIPAL
+def PasswordsAndAuthentication():
+    while True:
+        catalog = [
+            "[1] Password Strength",
+            "[2] Brute Force Login Tool",
+            "[3] Hash Generator and Cracker",
+            "[4] Password Generator",
+            "[5] ZIP Password Cracker",
+            "[6] Hash Identifier Tool",
+            "[7] Back to menu",
+        ]
+        OPTIONS_PAGE_PASSWORDS = (
+            f"{Fore.WHITE}\nCatalog:\n\n" +
+            "\n".join(catalog) +
+            f"\n\n{Style.RESET_ALL}"
+        )
+        print(OPTIONS_PAGE_PASSWORDS)
 
+        password_options = {
+            "1": password_strength_menu,
+        }
+        choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
+        if choice in password_options:
+            password_options[choice]()
+        elif choice == "7":
+            os.system("clear")
+            return
+        elif choice in {"2", "3", "4", "5", "6"}:
+            show_unavailable_feature()
+        else:
+            show_invalid_command()
+#----------------------------------------------------------------------------
 
+def WebAndContent():
+    while True:
+        catalog = [
+            "[1] QR Code Generator and Reader",
+            "[2] URL Shortener",
+            "[3] Phishing Page",
+            "[4] Steganography Tool",
+            "[5] Web Scraper",
+            "[6] Email Spoofer",
+            "[7] Website Cloner",
+            "[8] Back to menu",
+        ]
+        OPTIONS_PAGE_WEB = (
+            f"{Fore.WHITE}\nCatalog:\n\n" +
+            "\n".join(catalog) +
+            f"\n\n{Style.RESET_ALL}"
+        )
+        print(OPTIONS_PAGE_WEB)
 
+        choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
+        if choice == "8":
+            os.system("clear")
+            return
+        elif choice in {str(number) for number in range(1, 8)}:
+            show_unavailable_feature()
+        else:
+            show_invalid_command()
 
+#-----------------------------------------------------------------------------
+def SystemAndFiles():
+    while True:
+        catalog = [
+            "[1] File Encryption and Decryption",
+            "[2] File Transfer Tool",
+            "[3] System Information Tool",
+            "[4] Process Monitor",
+            "[5] Stealth File Hider",
+            "[6] Metadata Extractor",
+            "[7] PDF Information Tool",
+            "[8] Image to Text (OCR Tool)",
+            "[9] System Cleaner Tool",
+            "[10] Data Exfiltration Tool",
+            "[11] File Integrity Checker",
+            "[12] Ransomware Simulator",
+            "[13] Hidden File Finder",
+            "[14] Basic Data Recovery Tool",
+            "[15] File Splitter and Merger",
+            "[16] File Metadata Cleaner",
+            "[17] Back to menu",
+        ]
+        OPTIONS_PAGE_SYSTEM = (
+            f"{Fore.WHITE}\nCatalog:\n\n" +
+            "\n".join(catalog) +
+            f"\n\n{Style.RESET_ALL}"
+        )
+        print(OPTIONS_PAGE_SYSTEM)
 
+        choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
+        if choice == "17":
+            os.system("clear")
+            return
+        elif choice in {str(number) for number in range(1, 17)}:
+            show_unavailable_feature()
+        else:
+            show_invalid_command()
+#---------------------------------------------------------------------------------
 
+def MonitoringAndPrivacy():
+    while True:
+        catalog = [
+            "[1] Keylogger",
+            "[2] Screenshot Capture Tool",
+            "[3] Webcam Access Tool",
+            "[4] Telegram Notification Bot",
+            "[5] IMEI Tracker",
+            "[6] CCTV Camera Finder",
+            "[7] Location Tracker",
+            "[8] Dark Web Link Finder",
+            "[9] Tor Setup Tool",
+            "[10] Keylogger Detector",
+            "[11] Live Camera Stream Viewer",
+            "[12] Screen Recorder Tool",
+            "[13] Audio Recorder Tool",
+            "[14] Browser History Viewer",
+            "[15] Cookie Extractor",
+            "[16] Log Analyzer Tool",
+            "[17] Back to menu",
+        ]
+        OPTIONS_PAGE_MONITORING = (
+            f"{Fore.WHITE}\nCatalog:\n\n" +
+            "\n".join(catalog) +
+            f"\n\n{Style.RESET_ALL}"
+        )
+        print(OPTIONS_PAGE_MONITORING)
 
+        choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
+        if choice == "17":
+            os.system("clear")
+            return
+        elif choice in {str(number) for number in range(1, 17)}:
+            show_unavailable_feature()
+        else:
+            show_invalid_command()
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+#-----------------------------------------------------------------------------------------------
+def Awareness():
+    while True:
+        print(
+            f"""{Fore.WHITE}
+[1] Social Engineering Awareness Tool
+[2] Back to menu{Style.RESET_ALL}"""
+        )
+        choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
+        if choice == "1":
+            show_unavailable_feature()
+        elif choice == "2":
+            os.system("clear")
+            return
+        else:
+            show_invalid_command()
+#------------------------------------------------------------------------------
 
 def show_invalid_command():
     os.system("clear")
     print(f"{Fore.RED}{Style.BRIGHT} Command invalid!{Style.RESET_ALL}")
+
+
+def show_unavailable_feature():
+    os.system("clear")
+    print(f"{Fore.RED}{Style.BRIGHT} Feature not implemented yet!{Style.RESET_ALL}")
 
 
 def interface():
@@ -264,6 +454,13 @@ def interface():
         choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
         interface_options = {
             "1": RecongnitionAndOSINT,
+            "2": VulnerabilityDiscovery,
+            "3": NetworkAndSecurity,
+            "4": PasswordsAndAuthentication,
+            "5": WebAndContent,
+            "6": SystemAndFiles,
+            "7": MonitoringAndPrivacy,
+            "8": Awareness,
         }
         if choice in interface_options:
             interface_options[choice]()
