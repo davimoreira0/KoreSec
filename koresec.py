@@ -16,6 +16,8 @@ from tools.DNSLookup.tool_dnsrecon import ChooseDNSRecon
 from tools.DNSLookup.tool_dnssenum import ChooseDNSenum
 from tools.DNSLookup.tool_fierce import ChooseFierce
 from tools.DNSLookup.tool_amass import ChooseAmass
+from tools.SubDomainFinder.tool_subfinder import ChooseSubfinder
+from tools.SubDomainFinder.tool_findomain import ChooseFindomain
 
 BANNER = rf"""{Fore.RED}{Style.BRIGHT}
                 ██ ▄█▀ ▒█████   ██▀███  ▓█████   ██████ ▓█████  ▄████▄
@@ -82,7 +84,6 @@ def RecongnitionAndOSINT():
                 return
             else:
                 show_invalid_command()
-    #-----------------------------------------
 
     #INterface do IP Tracker
     def iptracker_menu():
@@ -134,6 +135,32 @@ def RecongnitionAndOSINT():
                 return
             else:
                 show_invalid_command()
+
+    #interface do subdomainfinder
+    def subdomain_finder_menu():
+        subdomainfinder_options = {
+            "1": ChooseSubfinder,
+            "2": ChooseFindomain,
+            "3": ChooseAmass,
+            "4": ChooseDNSRecon
+        }
+        while True:
+            print(
+                f"""{Fore.WHITE}
+[1] SubFinder
+[2] FinDomain
+[3] Amass
+[4] DNS Recon
+[5] Back to menu""")
+            choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
+            if choice in subdomainfinder_options:
+                subdomainfinder_options[choice]()
+            elif choice == "5":
+                os.system("clear")
+                return
+            else:
+                show_invalid_command()
+        
     #------------------------------
 
                 
@@ -180,7 +207,8 @@ def RecongnitionAndOSINT():
         RecongnitionAndOSINT_options = {
             "1": network_port_scanner_menu,
             "2": iptracker_menu,
-            "3": dns_lookup_menu
+            "3": dns_lookup_menu,
+            "4": subdomain_finder_menu
         }
         choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
 
