@@ -154,7 +154,33 @@ def RecongnitionAndOSINT():
     #interface do osint information collector
     def osint_information_collector_menu():
         osintinformationcollector_options = {
-            "1": ...,
+            "1": ChooseAmass,
+            "2": ...,
+            "3": ...,
+            "4": ...,
+            "5": ChooseDNSRecon,
+            "6": ChooseDNSenum,
+            "7": ...,
+            "8": ...,
+            "9": ChooseFierce,
+            "10": ChooseFindomain,
+            "11": ...,
+            "12": ...,
+            "13": ...,
+            "14": ...,
+            "15": ChooseNmap,
+            "16": ...,
+            "17": ...,
+            "18": ...,
+            "19": ...,
+            "20": ...,
+            "21": ...,
+            "22": ChooseSubfinder,
+            "23": ...,
+            "24": ...,
+            "25": ...,
+            "26": ...,
+            "27": ...
         }
         while True:
             catalog_left = [
