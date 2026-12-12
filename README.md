@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="Images/KoreSecLogo.png" alt="KoreSec logo" width="600">
+</div>
+
 # KoreSec
 
 <div align="center">
@@ -30,6 +34,14 @@ KoreSec provides an interactive terminal interface for well-known command-line s
   - Dig: common records, alternate DNS, trace, reverse lookup, and TXT
   - Nslookup: basic lookup, record types, custom DNS, Google DNS, and reverse lookup
   - Host: A/AAAA/MX/NS/TXT/CNAME/SOA records, custom DNS, and reverse lookup
+  - DNSRecon: standard and SRV enumeration, zone transfers, reverse lookups, brute force, cache snooping, and subdomain discovery
+  - DNSenum: reverse lookup, brute force, zone transfer, WHOIS, and configurable DNS servers
+  - Fierce: domain search, range search, top-level domain search, and wildcard detection
+  - Amass: passive and active enumeration, IP/source output, brute force, alteration discovery, and intelligence queries
+- **Subdomain finder**
+  - Subfinder: source, IP, thread, rate-limit, resolver, file, and JSON enumeration options
+  - Findomain: default, quiet, rate-limited, monitor, and custom-resolver enumeration
+  - Amass and DNSRecon are also available from this menu
 
 ### Passwords and authentication
 
@@ -58,8 +70,14 @@ These categories are part of the project's visual roadmap, but many entries stil
   - `nslookup`
   - `host`
   - `pwscore`
+  - `dnsrecon`
+  - `dnsenum`
+  - `fierce`
+  - `amass`
+  - `subfinder`
+  - `findomain`
 
-KoreSec attempts to install missing binaries when Nmap, RustScan, Masscan, Dig, Nslookup, Host, or Pwscore is first used. Automatic installation supports package managers based on `apt` or `pacman`.
+KoreSec attempts to install missing binaries when a supported tool is first used. Automatic installation supports package managers based on `apt` or `pacman`.
 
 ### Setup
 
@@ -107,13 +125,33 @@ From the interface:
 .
 ├── koresec.py                  # Main interface and navigation
 ├── requirements.txt            # Python dependencies
+├── notas.txt                   # Project notes
+├── README.md                   # Project documentation
+├── Images/
+│   └── KoreSecLogo.png         # Project logo
+├── licenses/
+│   └── LICENSE                 # MIT license
 ├── tools/
 │   ├── command_utils.py        # Tool detection, installation, and execution
 │   ├── DNSLookup/
+│   │   ├── tool_amass.py
+│   │   ├── tool_dig.py
+│   │   ├── tool_dnsrecon.py
+│   │   ├── tool_dnssenum.py
+│   │   ├── tool_fierce.py
+│   │   ├── tool_host.py
+│   │   └── tool_nslookup.py
 │   ├── IPTtracker/
+│   │   └── tool_koreseciptracker.py
 │   ├── NetworkPortScanner/
-│   └── PasswordStrength/
-└── LICENSE
+│   │   ├── tool_masscan.py
+│   │   ├── tool_nmap.py
+│   │   └── tool_rustscan.py
+│   ├── PasswordStrength/
+│   │   └── tool_pwscore.py
+│   └── SubDomainFinder/
+│       ├── tool_findomain.py
+│       └── tool_subfinder.py
 ```
 
 ## Dependencies
