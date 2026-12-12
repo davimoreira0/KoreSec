@@ -69,13 +69,13 @@ def RecongnitionAndOSINT():
             "3": ChooseMasscan,
         }
         while True:
-            print(
-            f"""{Fore.WHITE}
-[1] Nmap Options
-[2] RustScan Options
-[3] Masscan Options
-[4] Back to menu{Style.RESET_ALL}"""
-                )
+            catalog = [
+                "[1] Nmap Options",
+                "[2] RustScan Options",
+                "[3] Masscan Options",
+                "[4] Back to menu",
+            ]
+            print(f"{Fore.WHITE}\nCatalog:\n\n" + "\n".join(catalog) + f"\n\n{Style.RESET_ALL}")
             choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
             if choice in scanner_options:
                 scanner_options[choice]()
@@ -91,11 +91,8 @@ def RecongnitionAndOSINT():
             "1": ChooseKoreSecIPTracker
         }
         while True:
-            print(
-            f"""{Fore.WHITE}
-[1] KoreSec IP Tracker
-[2] Back to menu{Style.RESET_ALL}"""
-            )
+            catalog = ["[1] KoreSec IP Tracker", "[2] Back to menu"]
+            print(f"{Fore.WHITE}\nCatalog:\n\n" + "\n".join(catalog) + f"\n\n{Style.RESET_ALL}")
             choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
             if choice in iptracker_options:
                 iptracker_options[choice]()
@@ -117,16 +114,11 @@ def RecongnitionAndOSINT():
             "7": ChooseAmass
         }
         while True:
-            print(
-                f"""{Fore.WHITE}
-[1] Dig
-[2] Nslookup
-[3] Host
-[4] DNS Recon
-[5] DNS Senum
-[6] Fierce
-[7] Amass
-[8] Back to menu""") 
+            catalog = [
+                "[1] Dig", "[2] Nslookup", "[3] Host", "[4] DNS Recon",
+                "[5] DNS Senum", "[6] Fierce", "[7] Amass", "[8] Back to menu",
+            ]
+            print(f"{Fore.WHITE}\nCatalog:\n\n" + "\n".join(catalog) + f"\n\n{Style.RESET_ALL}")
             choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
             if choice in dnslookup_options:
                 dnslookup_options[choice]()
@@ -145,13 +137,11 @@ def RecongnitionAndOSINT():
             "4": ChooseDNSRecon
         }
         while True:
-            print(
-                f"""{Fore.WHITE}
-[1] SubFinder
-[2] FinDomain
-[3] Amass
-[4] DNS Recon
-[5] Back to menu""")
+            catalog = [
+                "[1] SubFinder", "[2] FinDomain", "[3] Amass",
+                "[4] DNS Recon", "[5] Back to menu",
+            ]
+            print(f"{Fore.WHITE}\nCatalog:\n\n" + "\n".join(catalog) + f"\n\n{Style.RESET_ALL}")
             choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
             if choice in subdomainfinder_options:
                 subdomainfinder_options[choice]()
@@ -161,7 +151,62 @@ def RecongnitionAndOSINT():
             else:
                 show_invalid_command()
         
-    #------------------------------
+    #interface do osint information collector
+    def osint_information_collector_menu():
+        osintinformationcollector_options = {
+            "1": ...,
+        }
+        while True:
+            catalog_left = [
+                "[1] Amass",
+                "[2] Assetfinder",
+                "[3] DMitry",
+                "[4] DNS Map",
+                "[5] DNS Recon",
+                "[6] DNS Senum",
+                "[7] DNS Twist",
+                "[8] ExifTool",
+                "[9] Fierce",
+                "[10] Findomain",
+                "[11] Gobuster",
+                "[12] Maltego",
+                "[13] Metagoofil",
+                "[14] Netdiscover",
+            ]
+            catalog_right = [
+                "[15] Nmap",
+                "[16] PDF info",
+                "[17] Recon-ng",
+                "[18] Sherlock",
+                "[19] Sn0int",
+                "[20] SpiderFoot",
+                "[21] SSL Scan",
+                "[22] Subfinder",
+                "[23] TCP Dump",
+                "[24] TheHarvester",
+                "[25] Whatweb",
+                "[26] Whois",
+                "[27] Wireshark",
+                "[28] Back to menu",
+            ]
+            column_width = max(map(len, catalog_left)) + 4
+            catalog_rows = "\n".join(
+                f"{left:<{column_width}}{right}"
+                for left, right in zip(catalog_left, catalog_right)
+            )
+            OPTIONS_PAGE_OSINT = (
+                f"{Fore.WHITE}\nCatalog:\n\n{catalog_rows}\n\n{Style.RESET_ALL}"
+            )
+            print(OPTIONS_PAGE_OSINT)
+            choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
+            if choice in osintinformationcollector_options:
+                osintinformationcollector_options[choice]()
+            elif choice == "28":
+                os.system("clear")
+                return
+            else:
+                show_invalid_command()
+    
 
                 
 #INTERFACE PRINCIPAL DE RECONHECIMENTO
@@ -208,7 +253,8 @@ def RecongnitionAndOSINT():
             "1": network_port_scanner_menu,
             "2": iptracker_menu,
             "3": dns_lookup_menu,
-            "4": subdomain_finder_menu
+            "4": subdomain_finder_menu,
+            "5": osint_information_collector_menu
         }
         choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
 
@@ -302,11 +348,8 @@ def NetworkAndSecurity():
 #PASSWORDS AND AUTHENTICATION
 def password_strength_menu():
     while True:
-        print(
-            f"""{Fore.WHITE}
-[1] Pwscore
-[2] Back to menu{Style.RESET_ALL}"""
-        )
+        catalog = ["[1] Pwscore", "[2] Back to menu"]
+        print(f"{Fore.WHITE}\nCatalog:\n\n" + "\n".join(catalog) + f"\n\n{Style.RESET_ALL}")
         choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
         if choice == "1":
             ChoosePwscore()
@@ -457,11 +500,11 @@ def MonitoringAndPrivacy():
 #-----------------------------------------------------------------------------------------------
 def Awareness():
     while True:
-        print(
-            f"""{Fore.WHITE}
-[1] Social Engineering Awareness Tool
-[2] Back to menu{Style.RESET_ALL}"""
-        )
+        catalog = [
+            "[1] Social Engineering Awareness Tool",
+            "[2] Back to menu",
+        ]
+        print(f"{Fore.WHITE}\nCatalog:\n\n" + "\n".join(catalog) + f"\n\n{Style.RESET_ALL}")
         choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
         if choice == "1":
             show_unavailable_feature()
