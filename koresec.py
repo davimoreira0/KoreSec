@@ -24,6 +24,7 @@ from tools.tool_nikto import ChooseNikto
 from tools.tool_spiderfoot import ChooseSpiderFoot
 from tools.tool_theharvester import ChooseTheHarvester
 from tools.tool_whatweb import ChooseWhatweb
+from tools.tool_wpscan import ChooseWpscan
 
 BANNER = rf"""{Fore.RED}{Style.BRIGHT}
                 ██ ▄█▀ ▒█████   ██▀███  ▓█████   ██████ ▓█████  ▄████▄
@@ -272,7 +273,7 @@ def RecongnitionAndOSINT():
             "8": ChooseSpiderFoot,
             "9": ChooseTheHarvester,
             "10": ChooseWhatweb,
-            "11": ...
+            "11": ChooseWpscan
         }
         while True:
             catalog = [
