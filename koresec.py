@@ -19,6 +19,9 @@ from tools.DNSLookup.tool_amass import ChooseAmass
 from tools.SubDomainFinder.tool_subfinder import ChooseSubfinder
 from tools.SubDomainFinder.tool_findomain import ChooseFindomain
 from tools.APIEndpointFinder.tool_katana import ChooseKatana
+from tools.AutomatedRecon.tool_autorecon import ChooseAutoRecon
+from tools.AutomatedRecon.tool_nikto import ChooseNikto
+from tools.OsintInformationCollector.tool_spiderfoot import ChooseSpiderFoot
 
 BANNER = rf"""{Fore.RED}{Style.BRIGHT}
                 ██ ▄█▀ ▒█████   ██▀███  ▓█████   ██████ ▓█████  ▄████▄
@@ -175,7 +178,7 @@ def RecongnitionAndOSINT():
             "17": ...,
             "18": ...,
             "19": ...,
-            "20": ...,
+            "20": ChooseSpiderFoot,
             "21": ...,
             "22": ChooseSubfinder,
             "23": ...,
@@ -258,13 +261,13 @@ def RecongnitionAndOSINT():
     def automated_recon_menu():
         automatedrecon_options = {
             "1": ChooseAmass,
-            "2": ...,
+            "2": ChooseAutoRecon,
             "3": ChooseDNSRecon,
             "4": ChooseKatana,
-            "5": ...,
+            "5": ChooseNikto,
             "6": ChooseNmap,
-            "7": ...,
-            "8": ...,
+            "7": ..., #esse vai ser mais complexo, então vou deixar de lado por enquanto.
+            "8": ChooseSpiderFoot,
             "9": ...,
             "10": ...,
             "11": ...

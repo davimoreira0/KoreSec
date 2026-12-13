@@ -3,8 +3,34 @@
 import os
 import shutil
 import subprocess
+import textwrap
 
 from colorama import Fore, Style
+
+
+def format_menu_columns(options):
+    """Format a numbered menu as two terminal-width-aware columns."""
+    terminal_width = shutil.get_terminal_size((120, 24)).columns
+    column_width = max(20, (terminal_width - 4) // 2)
+    midpoint = (len(options) + 1) // 2
+    left_options = options[:midpoint]
+    right_options = options[midpoint:]
+    rows = []
+
+    for index in range(midpoint):
+        left_lines = textwrap.wrap(left_options[index], width=column_width) or [""]
+        right_lines = (
+            textwrap.wrap(right_options[index], width=column_width)
+            if index < len(right_options)
+            else [""]
+        ) or [""]
+        row_height = max(len(left_lines), len(right_lines))
+        for line_index in range(row_height):
+            left = left_lines[line_index] if line_index < len(left_lines) else ""
+            right = right_lines[line_index] if line_index < len(right_lines) else ""
+            rows.append(f"{left:<{column_width}}    {right}".rstrip())
+
+    return "\n".join(rows)
 
 
 def ensure_tool_installed(binary, display_name, package_name):
