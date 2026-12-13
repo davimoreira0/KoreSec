@@ -131,6 +131,7 @@ From the interface:
 │   └── KoreSecLogo.png         # Project logo
 ├── LICENSE                    # MIT license (recognized by GitHub)
 ├── CODE_OF_CONDUCT.md         # Community participation guidelines
+├── CONTRIBUTING.md            # Contribution guide
 ├── SECURITY.md                # Vulnerability reporting policy
 ├── tools/
 │   ├── command_utils.py        # Tool detection, installation, and execution
@@ -171,13 +172,7 @@ Do not use KoreSec to disrupt services, access private data, or exploit environm
 
 ## Contributing
 
-Contributions are welcome.
-
-1. Fork the project.
-2. Create a feature branch.
-3. Follow the structure of existing modules.
-4. Validate behavior before opening a pull request.
-5. Document new dependencies and system requirements.
+Contributions are welcome. See the [Contributing guide](CONTRIBUTING.md) for the workflow and pull request expectations.
 
 Priority ideas:
 
