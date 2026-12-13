@@ -18,6 +18,7 @@ from tools.DNSLookup.tool_fierce import ChooseFierce
 from tools.DNSLookup.tool_amass import ChooseAmass
 from tools.SubDomainFinder.tool_subfinder import ChooseSubfinder
 from tools.SubDomainFinder.tool_findomain import ChooseFindomain
+from tools.APIEndpointFinder.tool_katana import ChooseKatana
 
 BANNER = rf"""{Fore.RED}{Style.BRIGHT}
                 ██ ▄█▀ ▒█████   ██▀███  ▓█████   ██████ ▓█████  ▄████▄
@@ -152,6 +153,7 @@ def RecongnitionAndOSINT():
                 show_invalid_command()
         
     #interface do osint information collector
+    #Depois devo finalizar ela, pois vou dar prioridades em outras funções.
     def osint_information_collector_menu():
         osintinformationcollector_options = {
             "1": ChooseAmass,
@@ -232,8 +234,25 @@ def RecongnitionAndOSINT():
                 return
             else:
                 show_invalid_command()
-    
 
+    #interface do api endpoint finder
+    def api_endpoint_finder_menu():
+        apiendpointfinder_options = {
+            "1": ChooseKatana
+        }
+        while True:
+            catalog = [
+                "[1] Katana", "[2] Back to menu"
+            ]
+            print(f"{Fore.WHITE}\nCatalog:\n\n" + "\n".join(catalog) + f"\n\n{Style.RESET_ALL}")
+            choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
+            if choice in apiendpointfinder_options:
+                apiendpointfinder_options[choice]()
+            elif choice == "2":
+                os.system("clear")
+                return
+            else:
+                show_invalid_command()
                 
 #INTERFACE PRINCIPAL DE RECONHECIMENTO
     while True:
@@ -276,6 +295,7 @@ def RecongnitionAndOSINT():
         print(OPTIONS_PAGE_RECONGNITION)
 
         RecongnitionAndOSINT_options = {
+            "1": api_endpoint_finder_menu,
             "5": dns_lookup_menu,
             "10": iptracker_menu,
             "11": network_port_scanner_menu,
