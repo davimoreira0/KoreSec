@@ -64,15 +64,15 @@ def RecongnitionAndOSINT():
     # INTERFACE DO NETWORK PORT SCANNER
     def network_port_scanner_menu():
         scanner_options = {
-            "1": ChooseNmap,
-            "2": ChooseRustScan,
-            "3": ChooseMasscan,
+            "1": ChooseMasscan,
+            "2": ChooseNmap,
+            "3": ChooseRustScan,
         }
         while True:
             catalog = [
-                "[1] Nmap Options",
-                "[2] RustScan Options",
-                "[3] Masscan Options",
+                "[1] Masscan Options",
+                "[2] Nmap Options",
+                "[3] RustScan Options",
                 "[4] Back to menu",
             ]
             print(f"{Fore.WHITE}\nCatalog:\n\n" + "\n".join(catalog) + f"\n\n{Style.RESET_ALL}")
@@ -105,18 +105,18 @@ def RecongnitionAndOSINT():
     #interface do dns lookup
     def dns_lookup_menu():
         dnslookup_options = {
-            "1": ChooseDig,
-            "2": ChooseNsLookup,
-            "3": ChooseHost,
-            "4": ChooseDNSRecon,
-            "5": ChooseDNSenum,
-            "6": ChooseFierce,
-            "7": ChooseAmass
+            "1": ChooseAmass,
+            "2": ChooseDig,
+            "3": ChooseDNSRecon,
+            "4": ChooseDNSenum,
+            "5": ChooseFierce,
+            "6": ChooseHost,
+            "7": ChooseNsLookup
         }
         while True:
             catalog = [
-                "[1] Dig", "[2] Nslookup", "[3] Host", "[4] DNS Recon",
-                "[5] DNS Senum", "[6] Fierce", "[7] Amass", "[8] Back to menu",
+                "[1] Amass", "[2] Dig", "[3] DNS Recon", "[4] DNS Senum",
+                "[5] Fierce", "[6] Host", "[7] Nslookup", "[8] Back to menu",
             ]
             print(f"{Fore.WHITE}\nCatalog:\n\n" + "\n".join(catalog) + f"\n\n{Style.RESET_ALL}")
             choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
@@ -131,15 +131,15 @@ def RecongnitionAndOSINT():
     #interface do subdomainfinder
     def subdomain_finder_menu():
         subdomainfinder_options = {
-            "1": ChooseSubfinder,
-            "2": ChooseFindomain,
-            "3": ChooseAmass,
-            "4": ChooseDNSRecon
+            "1": ChooseAmass,
+            "2": ChooseDNSRecon,
+            "3": ChooseFindomain,
+            "4": ChooseSubfinder
         }
         while True:
             catalog = [
-                "[1] SubFinder", "[2] FinDomain", "[3] Amass",
-                "[4] DNS Recon", "[5] Back to menu",
+                "[1] Amass", "[2] DNS Recon", "[3] FinDomain",
+                "[4] SubFinder", "[5] Back to menu",
             ]
             print(f"{Fore.WHITE}\nCatalog:\n\n" + "\n".join(catalog) + f"\n\n{Style.RESET_ALL}")
             choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
@@ -238,31 +238,31 @@ def RecongnitionAndOSINT():
 #INTERFACE PRINCIPAL DE RECONHECIMENTO
     while True:
         catalog_left = [
-            "[1] Network Port Scanner",
-            "[2] IP Tracker",
-            "[3] DNS Lookup Tool",
-            "[4] Subdomain Finder",
-            "[5] OSINT Information Collector",
-            "[6] Phone Number Information Tool",
-            "[7] Social Media Username Checker",
-            "[8] Website Login Page Detector",
-            "[9] Cloud Storage Finder",
-            "[10] Email Extractor",
-            "[11] Virtual Host Finder",
-            "[12] Brute Force Directory Finder",
+            "[1] API Endpoint Finder",
+            "[2] Automated Recon Tool",
+            "[3] Brute Force Directory Finder",
+            "[4] Cloud Storage Finder",
+            "[5] DNS Lookup Tool",
+            "[6] Domain Availability Checker",
+            "[7] Domain to IP Converter",
+            "[8] Email Breach Checker",
+            "[9] Email Extractor",
+            "[10] IP Tracker",
+            "[11] Network Port Scanner",
+            "[12] OSINT Information Collector",
         ]
         catalog_right = [
-            "[13] Domain to IP Converter",
-            "[14] Username Enumeration Tool",
-            "[15] Social Media Profile Finder",
-            "[16] Email Breach Checker",
-            "[17] Pastebin Scraper",
-            "[18] Reverse Image Search Tool",
-            "[19] Website Technology Detector",
-            "[20] API Endpoint Finder",
-            "[21] Domain Availability Checker",
-            "[22] Virtual Host Finder",
-            "[23] Automated Recon Tool",
+            "[13] Pastebin Scraper",
+            "[14] Phone Number Information Tool",
+            "[15] Reverse Image Search Tool",
+            "[16] Social Media Profile Finder",
+            "[17] Social Media Username Checker",
+            "[18] Subdomain Finder",
+            "[19] Username Enumeration Tool",
+            "[20] Virtual Host Finder",
+            "[21] Virtual Host Finder",
+            "[22] Website Login Page Detector",
+            "[23] Website Technology Detector",
             "[24] Back to menu",
         ]
         column_width = max(map(len, catalog_left)) + 4
@@ -276,11 +276,11 @@ def RecongnitionAndOSINT():
         print(OPTIONS_PAGE_RECONGNITION)
 
         RecongnitionAndOSINT_options = {
-            "1": network_port_scanner_menu,
-            "2": iptracker_menu,
-            "3": dns_lookup_menu,
-            "4": subdomain_finder_menu,
-            "5": osint_information_collector_menu
+            "5": dns_lookup_menu,
+            "10": iptracker_menu,
+            "11": network_port_scanner_menu,
+            "12": osint_information_collector_menu,
+            "18": subdomain_finder_menu,
         }
         choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
 
@@ -299,14 +299,14 @@ def VulnerabilityDiscovery():
 #INTERFACE PRICIPAL DE DESCOBERTAS DE VULNERABILIDADES.
     while True:
         catalog_left = [
-            "[1] Website Vulnerability Scanner",
+            "[1] CMS Scanner",
             "[2] Directory Brute Forcer",
-            "[3] CMS Scanner",
+            "[3] Malware Scanner",
             "[4] SQL Injection Scanner",
-            "[5] XSS Scanner",
+            "[5] Subdomain Takeover Checker",
             "[6] Website Defacement Datector",
-            "[7] Malware Scanner",
-            "[8] Subdomain Takeover Checker",
+            "[7] Website Vulnerability Scanner",
+            "[8] XSS Scanner",
             "[9] Back to menu",
         ]
     
@@ -335,23 +335,23 @@ def VulnerabilityDiscovery():
 def NetworkAndSecurity():
     while True:
         catalog = [
-            "[1] Wi-Fi Jammer (Deauthentication)",
-            "[2] MAC Address Changer",
+            "[1] ARP Spoofing Tool",
+            "[2] Bluetooth Scanner",
             "[3] DDoS Attack Tool",
-            "[4] Reverse Shell",
-            "[5] Remote Access Tool (RAT)",
-            "[6] Bluetooth Scanner",
-            "[7] ARP Spoofing Tool",
-            "[8] Packet Sniffer",
-            "[9] Metasploit Payload Generator",
-            "[10] Port Forwarding Tool",
-            "[11] VPN Creator",
-            "[12] Wi-Fi Password Cracker",
-            "[13] Port Knock Sequence Tool",
-            "[14] Wi-Fi Signal Analyzer",
-            "[15] Real-Time Traffic Monitor",
-            "[16] Rogue Access Point Detector",
-            "[17] SSL Certificate Information Tool",
+            "[4] MAC Address Changer",
+            "[5] Metasploit Payload Generator",
+            "[6] Packet Sniffer",
+            "[7] Port Forwarding Tool",
+            "[8] Port Knock Sequence Tool",
+            "[9] Real-Time Traffic Monitor",
+            "[10] Remote Access Tool (RAT)",
+            "[11] Reverse Shell",
+            "[12] Rogue Access Point Detector",
+            "[13] SSL Certificate Information Tool",
+            "[14] VPN Creator",
+            "[15] Wi-Fi Jammer (Deauthentication)",
+            "[16] Wi-Fi Password Cracker",
+            "[17] Wi-Fi Signal Analyzer",
             "[18] Back to menu",
         ]
         OPTIONS_PAGE_NETWORK = (
@@ -389,12 +389,12 @@ def password_strength_menu():
 def PasswordsAndAuthentication():
     while True:
         catalog = [
-            "[1] Password Strength",
-            "[2] Brute Force Login Tool",
-            "[3] Hash Generator and Cracker",
+            "[1] Brute Force Login Tool",
+            "[2] Hash Generator and Cracker",
+            "[3] Hash Identifier Tool",
             "[4] Password Generator",
-            "[5] ZIP Password Cracker",
-            "[6] Hash Identifier Tool",
+            "[5] Password Strength",
+            "[6] ZIP Password Cracker",
             "[7] Back to menu",
         ]
         OPTIONS_PAGE_PASSWORDS = (
@@ -405,7 +405,7 @@ def PasswordsAndAuthentication():
         print(OPTIONS_PAGE_PASSWORDS)
 
         password_options = {
-            "1": password_strength_menu,
+            "5": password_strength_menu,
         }
         choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
         if choice in password_options:
@@ -413,7 +413,7 @@ def PasswordsAndAuthentication():
         elif choice == "7":
             os.system("clear")
             return
-        elif choice in {"2", "3", "4", "5", "6"}:
+        elif choice in {"1", "2", "3", "4", "6"}:
             show_unavailable_feature()
         else:
             show_invalid_command()
@@ -422,12 +422,12 @@ def PasswordsAndAuthentication():
 def WebAndContent():
     while True:
         catalog = [
-            "[1] QR Code Generator and Reader",
-            "[2] URL Shortener",
-            "[3] Phishing Page",
+            "[1] Email Spoofer",
+            "[2] Phishing Page",
+            "[3] QR Code Generator and Reader",
             "[4] Steganography Tool",
-            "[5] Web Scraper",
-            "[6] Email Spoofer",
+            "[5] URL Shortener",
+            "[6] Web Scraper",
             "[7] Website Cloner",
             "[8] Back to menu",
         ]
@@ -451,22 +451,22 @@ def WebAndContent():
 def SystemAndFiles():
     while True:
         catalog = [
-            "[1] File Encryption and Decryption",
-            "[2] File Transfer Tool",
-            "[3] System Information Tool",
-            "[4] Process Monitor",
-            "[5] Stealth File Hider",
-            "[6] Metadata Extractor",
-            "[7] PDF Information Tool",
-            "[8] Image to Text (OCR Tool)",
-            "[9] System Cleaner Tool",
-            "[10] Data Exfiltration Tool",
-            "[11] File Integrity Checker",
-            "[12] Ransomware Simulator",
-            "[13] Hidden File Finder",
-            "[14] Basic Data Recovery Tool",
-            "[15] File Splitter and Merger",
-            "[16] File Metadata Cleaner",
+            "[1] Basic Data Recovery Tool",
+            "[2] Data Exfiltration Tool",
+            "[3] File Encryption and Decryption",
+            "[4] File Integrity Checker",
+            "[5] File Metadata Cleaner",
+            "[6] File Splitter and Merger",
+            "[7] File Transfer Tool",
+            "[8] Hidden File Finder",
+            "[9] Image to Text (OCR Tool)",
+            "[10] Metadata Extractor",
+            "[11] PDF Information Tool",
+            "[12] Process Monitor",
+            "[13] Ransomware Simulator",
+            "[14] Stealth File Hider",
+            "[15] System Cleaner Tool",
+            "[16] System Information Tool",
             "[17] Back to menu",
         ]
         OPTIONS_PAGE_SYSTEM = (
@@ -489,22 +489,22 @@ def SystemAndFiles():
 def MonitoringAndPrivacy():
     while True:
         catalog = [
-            "[1] Keylogger",
-            "[2] Screenshot Capture Tool",
-            "[3] Webcam Access Tool",
-            "[4] Telegram Notification Bot",
-            "[5] IMEI Tracker",
-            "[6] CCTV Camera Finder",
-            "[7] Location Tracker",
-            "[8] Dark Web Link Finder",
-            "[9] Tor Setup Tool",
-            "[10] Keylogger Detector",
-            "[11] Live Camera Stream Viewer",
+            "[1] Audio Recorder Tool",
+            "[2] Browser History Viewer",
+            "[3] CCTV Camera Finder",
+            "[4] Cookie Extractor",
+            "[5] Dark Web Link Finder",
+            "[6] IMEI Tracker",
+            "[7] Keylogger",
+            "[8] Keylogger Detector",
+            "[9] Live Camera Stream Viewer",
+            "[10] Location Tracker",
+            "[11] Log Analyzer Tool",
             "[12] Screen Recorder Tool",
-            "[13] Audio Recorder Tool",
-            "[14] Browser History Viewer",
-            "[15] Cookie Extractor",
-            "[16] Log Analyzer Tool",
+            "[13] Screenshot Capture Tool",
+            "[14] Telegram Notification Bot",
+            "[15] Tor Setup Tool",
+            "[16] Webcam Access Tool",
             "[17] Back to menu",
         ]
         OPTIONS_PAGE_MONITORING = (
