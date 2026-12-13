@@ -4,26 +4,26 @@ import os
 
 from colorama import Fore, Style
 
-from tools.NetworkPortScanner.tool_masscan import ChooseMasscan
-from tools.NetworkPortScanner.tool_nmap import ChooseNmap
-from tools.NetworkPortScanner.tool_rustscan import ChooseRustScan
-from tools.PasswordStrength.tool_pwscore import ChoosePwscore
-from tools.IPTtracker.tool_koreseciptracker import ChooseKoreSecIPTracker
-from tools.DNSLookup.tool_dig import ChooseDig
-from tools.DNSLookup.tool_nslookup import ChooseNsLookup
-from tools.DNSLookup.tool_host import ChooseHost
-from tools.DNSLookup.tool_dnsrecon import ChooseDNSRecon
-from tools.DNSLookup.tool_dnssenum import ChooseDNSenum
-from tools.DNSLookup.tool_fierce import ChooseFierce
-from tools.DNSLookup.tool_amass import ChooseAmass
-from tools.SubDomainFinder.tool_subfinder import ChooseSubfinder
-from tools.SubDomainFinder.tool_findomain import ChooseFindomain
-from tools.APIEndpointFinder.tool_katana import ChooseKatana
-from tools.AutomatedRecon.tool_autorecon import ChooseAutoRecon
-from tools.AutomatedRecon.tool_nikto import ChooseNikto
-from tools.OsintInformationCollector.tool_spiderfoot import ChooseSpiderFoot
-from tools.OsintInformationCollector.tool_theharvester import ChooseTheHarvester
-from tools.OsintInformationCollector.tool_whatweb import ChooseWhatweb
+from tools.tool_masscan import ChooseMasscan
+from tools.tool_nmap import ChooseNmap
+from tools.tool_rustscan import ChooseRustScan
+from tools.tool_pwscore import ChoosePwscore
+from tools.tool_koreseciptracker import ChooseKoreSecIPTracker
+from tools.tool_dig import ChooseDig
+from tools.tool_nslookup import ChooseNsLookup
+from tools.tool_host import ChooseHost
+from tools.tool_dnsrecon import ChooseDNSRecon
+from tools.tool_dnssenum import ChooseDNSenum
+from tools.tool_fierce import ChooseFierce
+from tools.tool_amass import ChooseAmass
+from tools.tool_subfinder import ChooseSubfinder
+from tools.tool_findomain import ChooseFindomain
+from tools.tool_katana import ChooseKatana
+from tools.tool_autorecon import ChooseAutoRecon
+from tools.tool_nikto import ChooseNikto
+from tools.tool_spiderfoot import ChooseSpiderFoot
+from tools.tool_theharvester import ChooseTheHarvester
+from tools.tool_whatweb import ChooseWhatweb
 
 BANNER = rf"""{Fore.RED}{Style.BRIGHT}
                 ██ ▄█▀ ▒█████   ██▀███  ▓█████   ██████ ▓█████  ▄████▄
