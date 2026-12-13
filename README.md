@@ -119,6 +119,16 @@ From the interface:
 [00] Exit
 ```
 
+## Screenshots
+
+### KoreSec interface
+
+![KoreSec main interface](Images/Screenshot_principal_interface.png)
+
+### Example output
+
+![Example Nmap scan log](Images/Screenshot_nmap.png)
+
 ## Project structure
 
 ```text
@@ -131,7 +141,9 @@ From the interface:
 ├── CONTRIBUTING.md
 ├── SECURITY.md
 ├── Images/
-│   └── KoreSecLogo.png
+│   ├── KoreSecLogo.png
+│   ├── Screenshot_nmap.png
+│   └── Screenshot_principal_interface.png
 ├── tools/
 │   ├── command_utils.py
 │   ├── DNSLookup/
