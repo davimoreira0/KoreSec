@@ -22,6 +22,7 @@ from tools.APIEndpointFinder.tool_katana import ChooseKatana
 from tools.AutomatedRecon.tool_autorecon import ChooseAutoRecon
 from tools.AutomatedRecon.tool_nikto import ChooseNikto
 from tools.OsintInformationCollector.tool_spiderfoot import ChooseSpiderFoot
+from tools.OsintInformationCollector.tool_theharvester import ChooseTheHarvester
 
 BANNER = rf"""{Fore.RED}{Style.BRIGHT}
                 ██ ▄█▀ ▒█████   ██▀███  ▓█████   ██████ ▓█████  ▄████▄
@@ -268,7 +269,7 @@ def RecongnitionAndOSINT():
             "6": ChooseNmap,
             "7": ..., #esse vai ser mais complexo, então vou deixar de lado por enquanto.
             "8": ChooseSpiderFoot,
-            "9": ...,
+            "9": ChooseTheHarvester,
             "10": ...,
             "11": ...
         }
