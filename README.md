@@ -123,18 +123,17 @@ From the interface:
 
 ```text
 .
-├── koresec.py                  # Main interface and navigation
-├── requirements.txt            # Python dependencies
-├── notas.txt                   # Project notes
-├── README.md                   # Project documentation
+├── koresec.py
+├── requirements.txt
+├── README.md
+├── LICENSE
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── SECURITY.md
 ├── Images/
-│   └── KoreSecLogo.png         # Project logo
-├── LICENSE                    # MIT license (recognized by GitHub)
-├── CODE_OF_CONDUCT.md         # Community participation guidelines
-├── CONTRIBUTING.md            # Contribution guide
-├── SECURITY.md                # Vulnerability reporting policy
+│   └── KoreSecLogo.png
 ├── tools/
-│   ├── command_utils.py        # Tool detection, installation, and execution
+│   ├── command_utils.py
 │   ├── DNSLookup/
 │   │   ├── tool_amass.py
 │   │   ├── tool_dig.py
@@ -149,6 +148,27 @@ From the interface:
 │   │   ├── tool_masscan.py
 │   │   ├── tool_nmap.py
 │   │   └── tool_rustscan.py
+│   ├── OsintInformationCollector/
+│   │   ├── tool_assetfinder.py
+│   │   ├── tool_dmitry.py
+│   │   ├── tool_dnsmap.py
+│   │   ├── tool_dnstwist.py
+│   │   ├── tool_exiftool.py
+│   │   ├── tool_gobuster.py
+│   │   ├── tool_maltego.py
+│   │   ├── tool_metagoofil.py
+│   │   ├── tool_netdiscover.py
+│   │   ├── tool_pdfinfo.py
+│   │   ├── tool_recon-ng.py
+│   │   ├── tool_sherlock.py
+│   │   ├── tool_sn0int.py
+│   │   ├── tool_spiderfoot.py
+│   │   ├── tool_sslscan.py
+│   │   ├── tool_tcpdump.py
+│   │   ├── tool_theharvester.py
+│   │   ├── tool_whatweb.py
+│   │   ├── tool_whois.py
+│   │   └── tool_wireshark.py
 │   ├── PasswordStrength/
 │   │   └── tool_pwscore.py
 │   └── SubDomainFinder/
