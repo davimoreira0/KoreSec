@@ -8,6 +8,7 @@
 
 **A modular reconnaissance and security automation toolkit written in Python.**
 
+![Version](https://img.shields.io/badge/version-3.0%20alpha-orange)
 ![Status](https://img.shields.io/badge/status-under%20development-yellow)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -24,35 +25,44 @@ KoreSec provides an interactive terminal interface for well-known command-line s
 
 ### Reconnaissance and OSINT
 
-- **Network port scanner**
-  - Nmap: SYN, service and OS detection, aggressive, UDP, ping sweep, and NSE script scans
-  - RustScan: basic, specific-port, and all-port scans
-  - Masscan: basic, specific-port, and full-range scans
-- **IP tracker**
-  - Geolocation and network lookup through the public ipinfo.io API
-- **DNS lookup**
-  - Dig: common records, alternate DNS, trace, reverse lookup, and TXT
-  - Nslookup: basic lookup, record types, custom DNS, Google DNS, and reverse lookup
-  - Host: A/AAAA/MX/NS/TXT/CNAME/SOA records, custom DNS, and reverse lookup
-  - DNSRecon: standard and SRV enumeration, zone transfers, reverse lookups, brute force, cache snooping, and subdomain discovery
-  - DNSenum: reverse lookup, brute force, zone transfer, WHOIS, and configurable DNS servers
-  - Fierce: domain search, range search, top-level domain search, and wildcard detection
-  - Amass: passive and active enumeration, IP/source output, brute force, alteration discovery, and intelligence queries
-- **Subdomain finder**
-  - Subfinder: source, IP, thread, rate-limit, resolver, file, and JSON enumeration options
-  - Findomain: default, quiet, rate-limited, monitor, and custom-resolver enumeration
-  - Amass and DNSRecon are also available from this menu
+#### Network scanning and IP tracking
+
+- **Nmap** — host and port discovery, service and OS detection, UDP and script scans, and saving or resuming scan output.
+- **RustScan** — basic, selected-port, all-port, and service/OS detection scans.
+- **Masscan** — basic, selected-port, and all-port scans.
+- **KoreSec IP Tracker** — retrieves IP geolocation and network information through the ipinfo.io API.
+
+#### DNS and domain reconnaissance
+
+- **Amass** — passive and active domain enumeration, IP/source display, brute force, name alterations, and intelligence lookups.
+- **Dig** — DNS record queries, custom DNS servers, reverse lookups, TXT queries, authoritative-server queries, and DNS trace.
+- **DNSRecon** — DNS record and SRV enumeration, reverse lookups, zone-transfer checks, brute force, DNSSEC walking, and cache snooping.
+- **DNSenum** — domain enumeration with reverse lookups, Google DNS, WHOIS, private-IP output, threading, brute force, and saved results.
+- **Fierce** — domain and IP-range discovery with DNS, HTTP connection, TCP, subdomain, and brute-force options.
+- **Host** — A, AAAA, MX, NS, TXT, CNAME, and SOA lookups, custom DNS servers, and reverse DNS.
+- **Nslookup** — common DNS record queries, custom or Google DNS, and reverse lookups.
+- **Findomain** — subdomain enumeration, resolution, IP and HTTP-status checks, threading, and input/output files.
+- **Subfinder** — subdomain enumeration with source, resolver, rate, thread, IP, and file options.
+
+#### Web reconnaissance and automated scanning
+
+- **AutoRecon** — automates reconnaissance against a target, with port, directory, subdomain, and virtual-host scan options.
+- **Katana** — crawls websites to discover URLs and endpoints, including JavaScript and form extraction, with scope, depth, rate, and output controls.
+- **Nikto** — scans web servers for common issues, misconfigurations, and information disclosure, with configurable scan options.
+- **SpiderFoot** — runs OSINT scans using selectable scan types, modules, and event types, with CSV or JSON output.
+- **theHarvester** — gathers publicly available domain-related information from selected sources, with DNS, source, limit, and output options.
+- **WhatWeb** — identifies web technologies and server details, with configurable aggression, plugins, redirects, and output.
+- **WPScan** — assesses WordPress sites, including enumeration of plugins, themes, users, and media, with configurable scan and reporting options.
 
 ### Passwords and authentication
 
-- Password-strength verification with `pwscore`
-- Password validation associated with a username
+- **pwscore** — checks password strength, optionally considering an associated username.
 
 ## Features under construction
 
-The menu also presents several planned categories, including vulnerability discovery, network security, web tools, file utilities, monitoring, and awareness.
+The interface also includes planned categories and options for vulnerability discovery, network security, additional web tools, file utilities, monitoring, and awareness.
 
-These categories are part of the project's visual roadmap, but many entries still display **“Feature not implemented yet!”**. Contributions are welcome to turn each module into a real and secure implementation.
+Only the tools listed above have implemented scripts; other entries in the catalog may still display **“Feature not implemented yet!”**. Contributions are welcome to implement them securely.
 
 ## Installation
 
@@ -60,26 +70,11 @@ These categories are part of the project's visual roadmap, but many entries stil
 
 - Linux
 - Python 3.10 or newer
-- `pip`
-- `sudo`, for tools that require elevated privileges
-- External utilities, installed as needed:
-  - `nmap`
-  - `rustscan`
-  - `masscan`
-  - `dig`
-  - `nslookup`
-  - `host`
-  - `pwscore`
-  - `dnsrecon`
-  - `dnsenum`
-  - `fierce`
-  - `amass`
-  - `subfinder`
-  - `findomain`
-
-KoreSec attempts to install missing binaries when a supported tool is first used. Automatic installation supports package managers based on `apt` or `pacman`.
+- `sudo`, for installing missing tools and running commands that require elevated privileges
 
 ### Setup
+
+External command-line tools do not need to be installed in advance. When a tool is first used, KoreSec checks for its executable and attempts to install it using `apt` or `pacman` if it is missing. Automatic installation requires one of these package managers.
 
 ```bash
 git clone https://github.com/davimoreira0/KoreSec.git
@@ -121,13 +116,19 @@ From the interface:
 
 ## Screenshots
 
-### KoreSec interface
+### Main interface
 
 ![KoreSec main interface](Images/Screenshot_principal_interface.png)
 
-### Example output
+### Recognition and OSINT
 
-![Example Nmap scan log](Images/Screenshot_nmap.png)
+The screenshot shows the Recognition and OSINT interface, including the Automated Recon catalog and Amass options.
+
+![Recognition and OSINT interface, Automated Recon catalog, and Amass options](Images/Screenshot_recongnition_osint.png)
+
+### Nmap catalog and execution output
+
+![Nmap catalog and real execution output](Images/Screenshot_nmap.png)
 
 ## Project structure
 
@@ -142,50 +143,49 @@ From the interface:
 ├── SECURITY.md
 ├── Images/
 │   ├── KoreSecLogo.png
-│   ├── Screenshot_nmap.png
-│   └── Screenshot_principal_interface.png
+│   ├── Screenshot_principal_interface.png
+│   ├── Screenshot_recongnition_osint.png
+│   └── Screenshot_nmap.png
 ├── tools/
 │   ├── command_utils.py
-│   ├── DNSLookup/
-│   │   ├── tool_amass.py
-│   │   ├── tool_dig.py
-│   │   ├── tool_dnsrecon.py
-│   │   ├── tool_dnssenum.py
-│   │   ├── tool_fierce.py
-│   │   ├── tool_host.py
-│   │   └── tool_nslookup.py
-│   ├── IPTtracker/
-│   │   └── tool_koreseciptracker.py
-│   ├── NetworkPortScanner/
-│   │   ├── tool_masscan.py
-│   │   ├── tool_nmap.py
-│   │   └── tool_rustscan.py
-│   ├── OsintInformationCollector/
-│   │   ├── tool_assetfinder.py
-│   │   ├── tool_dmitry.py
-│   │   ├── tool_dnsmap.py
-│   │   ├── tool_dnstwist.py
-│   │   ├── tool_exiftool.py
-│   │   ├── tool_gobuster.py
-│   │   ├── tool_maltego.py
-│   │   ├── tool_metagoofil.py
-│   │   ├── tool_netdiscover.py
-│   │   ├── tool_pdfinfo.py
-│   │   ├── tool_recon-ng.py
-│   │   ├── tool_sherlock.py
-│   │   ├── tool_sn0int.py
-│   │   ├── tool_spiderfoot.py
-│   │   ├── tool_sslscan.py
-│   │   ├── tool_tcpdump.py
-│   │   ├── tool_theharvester.py
-│   │   ├── tool_whatweb.py
-│   │   ├── tool_whois.py
-│   │   └── tool_wireshark.py
-│   ├── PasswordStrength/
-│   │   └── tool_pwscore.py
-│   └── SubDomainFinder/
-│       ├── tool_findomain.py
-│       └── tool_subfinder.py
+│   ├── tool_amass.py
+│   ├── tool_assetfinder.py
+│   ├── tool_autorecon.py
+│   ├── tool_dig.py
+│   ├── tool_dmitry.py
+│   ├── tool_dnsmap.py
+│   ├── tool_dnsrecon.py
+│   ├── tool_dnssenum.py
+│   ├── tool_dnstwist.py
+│   ├── tool_exiftool.py
+│   ├── tool_fierce.py
+│   ├── tool_findomain.py
+│   ├── tool_gobuster.py
+│   ├── tool_host.py
+│   ├── tool_katana.py
+│   ├── tool_koreseciptracker.py
+│   ├── tool_maltego.py
+│   ├── tool_masscan.py
+│   ├── tool_metagoofil.py
+│   ├── tool_netdiscover.py
+│   ├── tool_nikto.py
+│   ├── tool_nmap.py
+│   ├── tool_nslookup.py
+│   ├── tool_pdfinfo.py
+│   ├── tool_pwscore.py
+│   ├── tool_recon-ng.py
+│   ├── tool_rustscan.py
+│   ├── tool_sherlock.py
+│   ├── tool_sn0int.py
+│   ├── tool_spiderfoot.py
+│   ├── tool_sslscan.py
+│   ├── tool_subfinder.py
+│   ├── tool_tcpdump.py
+│   ├── tool_theharvester.py
+│   ├── tool_whatweb.py
+│   ├── tool_whois.py
+│   ├── tool_wireshark.py
+│   └── tool_wpscan.py
 ```
 
 ## Dependencies

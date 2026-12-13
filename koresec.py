@@ -40,7 +40,7 @@ BANNER = rf"""{Fore.RED}{Style.BRIGHT}
 
 INFORMATION = f"""{Fore.WHITE}
                           ----- Github: davimoreira0 -----
-                               ---- Version: 2.0 ----{Style.RESET_ALL}"""
+                            ---- Version: 3.0 Alpha ----{Style.RESET_ALL}"""
 
 OPTIONS_PAGE = f"""{Fore.WHITE}
 Categories:
@@ -159,7 +159,7 @@ def RecongnitionAndOSINT():
                 show_invalid_command()
         
     #interface do osint information collector
-    #Depois devo finalizar ela, pois vou dar prioridades em outras funções.
+    #devo finalizar ela depois
     def osint_information_collector_menu():
         osintinformationcollector_options = {
             "1": ChooseAmass,
