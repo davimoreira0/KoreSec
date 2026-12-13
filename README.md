@@ -129,8 +129,9 @@ From the interface:
 ├── README.md                   # Project documentation
 ├── Images/
 │   └── KoreSecLogo.png         # Project logo
-├── licenses/
-│   └── LICENSE                 # MIT license
+├── LICENSE                    # MIT license (recognized by GitHub)
+├── CODE_OF_CONDUCT.md         # Community participation guidelines
+├── SECURITY.md                # Vulnerability reporting policy
 ├── tools/
 │   ├── command_utils.py        # Tool detection, installation, and execution
 │   ├── DNSLookup/
@@ -189,7 +190,9 @@ Priority ideas:
 
 ## License
 
-Distributed under the MIT License. See [LICENSE](licenses/LICENSE) for details.
+Distributed under the MIT License. See [LICENSE](LICENSE) for details.
+
+Please read the [Code of Conduct](CODE_OF_CONDUCT.md) before participating, and follow the [Security Policy](SECURITY.md) when reporting vulnerabilities.
 
 ---
 
