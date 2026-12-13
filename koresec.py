@@ -253,15 +253,46 @@ def RecongnitionAndOSINT():
                 return
             else:
                 show_invalid_command()
+
+    #interface do automated recon
+    def automated_recon_menu():
+        automatedrecon_options = {
+            "1": ChooseAmass,
+            "2": ...,
+            "3": ChooseDNSRecon,
+            "4": ChooseKatana,
+            "5": ...,
+            "6": ChooseNmap,
+            "7": ...,
+            "8": ...,
+            "9": ...,
+            "10": ...,
+            "11": ...
+        }
+        while True:
+            catalog = [
+                "[1] Amass", "[2] AutoRecon", "[3] DNS Recon", "[4] Katana",
+                "[5] Nikto", "[6] Nmap", "[7] Recon-ng", "[8] SpiderFoot",
+                "[9] TheHarvester", "[10] Whatweb", "[11] WPS Scan", "[12] Back to menu"
+            ]
+            print(f"{Fore.WHITE}\nCatalog:\n\n" + "\n".join(catalog) + f"\n\n{Style.RESET_ALL}")
+            choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
+            if choice in automatedrecon_options:
+                automatedrecon_options[choice]()
+            elif choice == "12":
+                os.system("clear")
+                return
+            else:
+                show_invalid_command()
                 
 #INTERFACE PRINCIPAL DE RECONHECIMENTO
     while True:
         catalog_left = [
             "[1] API Endpoint Finder",
-            "[2] Automated Recon Tool",
+            "[2] Automated Recon",
             "[3] Brute Force Directory Finder",
             "[4] Cloud Storage Finder",
-            "[5] DNS Lookup Tool",
+            "[5] DNS Lookup",
             "[6] Domain Availability Checker",
             "[7] Domain to IP Converter",
             "[8] Email Breach Checker",
@@ -296,6 +327,7 @@ def RecongnitionAndOSINT():
 
         RecongnitionAndOSINT_options = {
             "1": api_endpoint_finder_menu,
+            "2": automated_recon_menu,
             "5": dns_lookup_menu,
             "10": iptracker_menu,
             "11": network_port_scanner_menu,
