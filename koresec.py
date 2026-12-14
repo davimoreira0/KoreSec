@@ -25,6 +25,7 @@ from tools.tool_spiderfoot import ChooseSpiderFoot
 from tools.tool_theharvester import ChooseTheHarvester
 from tools.tool_whatweb import ChooseWhatweb
 from tools.tool_wpscan import ChooseWpscan
+from tools.tool_gobuster import ChooseGobuster
 
 BANNER = rf"""{Fore.RED}{Style.BRIGHT}
                 ██ ▄█▀ ▒█████   ██▀███  ▓█████   ██████ ▓█████  ▄████▄
@@ -244,17 +245,19 @@ def RecongnitionAndOSINT():
     #interface do api endpoint finder
     def api_endpoint_finder_menu():
         apiendpointfinder_options = {
-            "1": ChooseKatana
+            "1": ChooseKatana,
+            "2": ChooseGobuster,
+            "3": ...
         }
         while True:
             catalog = [
-                "[1] Katana", "[2] Back to menu"
+                "[1] Katana", "[2] Gobuster", "[3] FFUF", "[4] Back to menu"
             ]
             print(f"{Fore.WHITE}\nCatalog:\n\n" + "\n".join(catalog) + f"\n\n{Style.RESET_ALL}")
             choice = input(f"{Fore.RED}{Style.BRIGHT} > {Style.RESET_ALL}")
             if choice in apiendpointfinder_options:
                 apiendpointfinder_options[choice]()
-            elif choice == "2":
+            elif choice == "4":
                 os.system("clear")
                 return
             else:
@@ -278,7 +281,7 @@ def RecongnitionAndOSINT():
         while True:
             catalog = [
                 "[1] Amass", "[2] AutoRecon", "[3] DNS Recon", "[4] Katana",
-                "[5] Nikto", "[6] Nmap", "[7] Recon-ng", "[8] SpiderFoot",
+                "[5] Nikto", "[6] Nmap", "[7] Recon-ng (In develop)", "[8] SpiderFoot",
                 "[9] TheHarvester", "[10] Whatweb", "[11] WPS Scan", "[12] Back to menu"
             ]
             print(f"{Fore.WHITE}\nCatalog:\n\n" + "\n".join(catalog) + f"\n\n{Style.RESET_ALL}")
